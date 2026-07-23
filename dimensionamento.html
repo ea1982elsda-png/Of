@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimensionamento Fácil - Enfermagem</title>
+<style>
+:root {
+  --primary-color: #00897b;
+  --primary-dark: #00695c;
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-color: #333333;
+  --text-light: #666666;
+  --border-color: #e0e0e0; 
+
+  /* Cores dos Cuidados */
+  --c-min: #e8f5e9;
+  --c-int: #e3f2fd;
+  --c-alta: #fff8e1;
+  --c-uti: #ffebee;
+} 
+
+.dark-mode {
+  --primary-color: #26a69a;
+  --primary-dark: #00897b;
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-color: #ffffff;
+  --text-light: #aaaaaa;
+  --border-color: #333333; 
+
+  --c-min: #1b5e20;
+  --c-int: #0d47a1;
+  --c-alta: #f57f17;
+  --c-uti: #b71c1c;
+} 
+
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s, color 0.3s;
+} 
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding-bottom: 60px;
+} 
+
+/* Splash Screen */
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2f1 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: slideOutUpSplash 0.8s cubic-bezier(0.77, 0, 0.175, 1) 5.2s forwards;
+  padding: 20px;
+  overflow: hidden;
+} 
+
+.splash-content {
+  text-align: center;
+  animation:
+    smoothReveal 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards,
+    breathingPulse 2.2s ease-in-out 1.4s infinite alternate;
+  transform-origin: center center;
+} 
+
+.splash-logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 24px;
+  object-fit: cover;
+  margin-bottom: 15px;
+  box-shadow: 0 8px 25px rgba(0, 105, 92, 0.25);
+}
+
+.splash-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: #00695c;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 15px rgba(0, 105, 92, 0.15);
+  line-height: 1.2;
+} 
+
+@keyframes smoothReveal {
+  0% { opacity: 0; transform: scale(0.85) translateY(30px); filter: blur(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+} 
+
+@keyframes breathingPulse {
+  0% { transform: scale(1); text-shadow: 0 4px 15px rgba(0, 105, 92, 0.15); }
+  100% { transform: scale(1.06); text-shadow: 0 6px 25px rgba(0, 137, 123, 0.3); }
+} 
+
+@keyframes slideOutUpSplash {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+} 
+
+header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.header-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.theme-toggle {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+} 
+
+.container {
+  padding: 15px;
+  margin-top: 10px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card h3 { margin-bottom: 15px; color: var(--text-color); } 
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  margin-bottom: 15px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+} 
+
+.input-group {
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.c-min { background-color: var(--c-min); }
+.c-int { background-color: var(--c-int); }
+.c-alta { background-color: var(--c-alta); }
+.c-uti { background-color: var(--c-uti); } 
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn:hover { background-color: var(--primary-dark); }
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+.btn-share {
+  background-color: #25d366;
+  color: white;
+}
+.btn-share:hover { background-color: #128c7e; } 
+
+.prof-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 550px) {
+  .prof-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 10px;
+    background: var(--bg-color);
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+}
+
+#results { display: none; }
+
+.prof-card {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+  background-color: var(--bg-color);
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  margin-right: 5px;
+  margin-top: 5px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.score {
+  float: right;
+  color: var(--primary-color);
+  font-weight: bold;
+} 
+
+/* Dynamic History Visuals */
+.history-item {
+  border-bottom: 1px solid var(--border-color);
+  padding: 15px 0;
+}
+.history-item:last-child { border-bottom: none; }
+
+.chart-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 70px;
+  background: var(--bg-color);
+  padding: 8px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+.chart-bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  background-color: var(--primary-color);
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+}
+
+/* Pie Chart Container */
+.pie-chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+#pieCanvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.legend-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 20px;
+}
+</style>
+</head>
+<body> 
+
+<!-- Splash Screen com Logo -->
+<div id="splash">
+  <div class="splash-content">
+    <img src="1072.jpg" alt="NurseBalance Logo" class="splash-logo">
+    <div class="splash-title">Dimensionamento Fácil</div>
+  </div>
+</div> 
+
+<header>
+  <div class="header-brand">
+    <img src="1072.jpg" alt="Logo" class="header-logo">
+    <h2 style="margin: 0;">Dimensionamento Fácil</h2>
+  </div>
+  <p style="font-size: 12px;">Divisão justa e sem drama para a sua equipe</p>
+  <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+</header> 
+
+<div class="container"> 
+
+  <!-- Painel de Lançamento de Dados -->
+  <div id="main-form" class="card">
+    <h3>Carga de Trabalho (Res. COFEN 543/17)</h3> 
+
+    <label>Setor de Atuação</label>
+    <select id="setor" onchange="verificarSetor()">
+      <option value="Clínica Médica">Clínica Médica</option>
+      <option value="Clínica Cirúrgica">Clínica Cirúrgica</option>
+      <option value="UTI Adulto">UTI Adulto</option>
+      <option value="UTI Pediátrica">UTI Pediátrica</option>
+      <option value="Outros">Outros...</option>
+    </select>
+    <input type="text" id="setorOutros" placeholder="Digite o nome do setor" style="display: none;"> 
+
+    <div class="input-group c-min">
+      <label>CUIDADOS MÍNIMOS (PESO 1)</label>
+      <input type="number" id="qMin" value="0" min="0">
+    </div>
+    <div class="input-group c-int">
+      <label>CUIDADOS INTERMEDIÁRIOS (PESO 2)</label>
+      <input type="number" id="qInt" value="0" min="0">
+    </div>
+    <div class="input-group c-alta">
+      <label>ALTA DEPENDÊNCIA / SEMI (PESO 3)</label>
+      <input type="number" id="qAlta" value="0" min="0">
+    </div>
+    <div class="input-group c-uti">
+      <label>CUIDADOS INTENSIVOS (PESO 4)</label>
+      <input type="number" id="qUti" value="0" min="0">
+    </div> 
+
+    <label style="margin-top: 15px;">Quantidade de Profissionais no Plantão</label>
+    <input type="number" id="qProfissionais" value="2" min="1" onchange="gerarCamposProfissionais()" onkeyup="gerarCamposProfissionais()"> 
+
+    <!-- Lista Dinâmica de Profissionais -->
+    <div id="profissionaisContainer" style="margin-bottom: 15px;">
+      <!-- Gerado via JavaScript -->
+    </div>
+
+    <button class="btn" onclick="calcularComplexidade()">Distribuir Leitos</button>
+  </div> 
+
+  <!-- Painel de Resultados do Cálculo Corrente -->
+  <div id="results" class="card">
+    <h3>Distribuição por Pontuação</h3>
+    <p id="resumoSetor" style="font-size: 14px; margin-bottom: 15px; color: var(--text-light);"></p> 
+
+    <div id="listaDistribuicao"></div> 
+
+    <button class="btn btn-share" style="margin-top: 15px;" onclick="compartilharUltimoCalculo()">
+      📲 Compartilhar Plantão (WhatsApp / E-mail / Nuvem)
+    </button>
+    <button class="btn btn-outline" onclick="voltar()">Refazer Cálculo</button>
+  </div> 
+
+  <!-- Aba do Gráfico em Pizza -->
+  <div id="grafico-card" class="card">
+    <h3>Visualização Gráfica do Plantão</h3>
+    <div style="margin-bottom: 10px;">
+      <label>Visualizar gráfico por:</label>
+      <select id="tipoGrafico" onchange="desenharGraficoPizza()">
+        <option value="pacientes">Categorias de Cuidados</option>
+        <option value="profissionais">Carga por Profissional</option>
+      </select>
+    </div>
+    <div class="pie-chart-wrapper">
+      <canvas id="pieCanvas" width="280" height="280"></canvas>
+      <div id="legendContainer" class="legend-container"></div>
+    </div>
+  </div>
+
+  <!-- Histórico Dinâmico -->
+  <div id="historico-card" class="card">
+    <h3>Histórico de Dimensionamentos</h3>
+    <div id="listaHistorico">
+      <p style="color: var(--text-light); font-size: 13px; text-align: center;">Nenhum plantão calculado recentemente.</p>
+    </div>
+  </div> 
+
+</div> 
+
+<footer>
+  Criado e desenvolvido pelo <strong>Enfermeiro Everton Luiz Stati de Almeida</strong>
+</footer> 
+
+<script>
+let historicoDb = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+  gerarCamposProfissionais();
+});
+
+function toggleTheme() {
+  document.body.classList.toggle('dark-mode');
+  if (historicoDb.length > 0) {
+    desenharGraficoPizza();
+  }
+} 
+
+function verificarSetor() {
+  const setorSelect = document.getElementById('setor').value;
+  const inputOutros = document.getElementById('setorOutros'); 
+
+  if (setorSelect === 'Outros') {
+    inputOutros.style.display = 'block';
+    inputOutros.focus();
+  } else {
+    inputOutros.style.display = 'none';
+    inputOutros.value = '';
+  }
+} 
+
+function gerarCamposProfissionais() {
+  const container = document.getElementById('profissionaisContainer');
+  const qtd = parseInt(document.getElementById('qProfissionais').value) || 1;
+  
+  const dadosAntigos = [];
+  const rowsAntigas = container.querySelectorAll('.prof-row');
+  rowsAntigas.forEach(row => {
+    dadosAntigos.push({
+      nome: row.querySelector('.p-nome').value,
+      genero: row.querySelector('.p-genero').value,
+      classe: row.querySelector('.p-classe').value
+    });
+  });
+
+  container.innerHTML = '<label style="font-weight: bold; margin-bottom: 8px;">Dados da Equipe:</label>';
+
+  for (let i = 0; i < qtd; i++) {
+    const nomePadrao = dadosAntigos[i]?.nome || `Profissional ${i + 1}`;
+    const generoPadrao = dadosAntigos[i]?.genero || 'Feminino';
+    const classePadrao = dadosAntigos[i]?.classe || 'Técnico(a) de Enfermagem';
+
+    const row = document.createElement('div');
+    row.className = 'prof-row';
+    row.innerHTML = `
+      <input type="text" class="p-nome" placeholder="Nome do Profissional" value="${nomePadrao}">
+      <select class="p-genero">
+        <option value="Feminino" ${generoPadrao === 'Feminino' ? 'selected' : ''}>Feminino (👩‍⚕️)</option>
+        <option value="Masculino" ${generoPadrao === 'Masculino' ? 'selected' : ''}>Masculino (👨‍⚕️)</option>
+        <option value="Outro" ${generoPadrao === 'Outro' ? 'selected' : ''}>Outro (🧑‍⚕️)</option>
+      </select>
+      <select class="p-classe">
+        <option value="Enfermeiro(a)" ${classePadrao === 'Enfermeiro(a)' ? 'selected' : ''}>Enfermeiro(a)</option>
+        <option value="Técnico(a) de Enfermagem" ${classePadrao === 'Técnico(a) de Enfermagem' ? 'selected' : ''}>Técnico(a) de Enfermagem</option>
+        <option value="Auxiliar de Enfermagem" ${classePadrao === 'Auxiliar de Enfermagem' ? 'selected' : ''}>Auxiliar de Enfermagem</option>
+      </select>
+    `;
+    container.appendChild(row);
+  }
+}
+
+function obterIconeGenero(genero) {
+  if (genero === 'Masculino') return '👨‍⚕️';
+  if (genero === 'Feminino') return '👩‍⚕️';
+  return '🧑‍⚕️';
+}
+
+function calcularComplexidade() {
+  const min = parseInt(document.getElementById('qMin').value) || 0;
+  const int = parseInt(document.getElementById('qInt').value) || 0;
+  const alta = parseInt(document.getElementById('qAlta').value) || 0;
+  const uti = parseInt(document.getElementById('qUti').value) || 0;
+
+  let setorSelecionado = document.getElementById('setor').value;
+  if (setorSelecionado === 'Outros') {
+    setorSelecionado = document.getElementById('setorOutros').value || 'Setor não especificado';
+  } 
+
+  const profRows = document.querySelectorAll('.prof-row');
+  if (profRows.length === 0) {
+    alert("Cadastre ao menos um profissional!");
+    return;
+  }
+
+  let profissionais = [];
+  profRows.forEach((row, index) => {
+    profissionais.push({
+      id: index + 1,
+      nome: row.querySelector('.p-nome').value || `Profissional ${index + 1}`,
+      genero: row.querySelector('.p-genero').value,
+      classe: row.querySelector('.p-classe').value,
+      pacientes: [],
+      cargaTotal: 0
+    });
+  });
+
+  let pacientes = [];
+  for (let i = 0; i < uti; i++) pacientes.push({ tipo: "Intensivo", peso: 4 });
+  for (let i = 0; i < alta; i++) pacientes.push({ tipo: "Alta Dep.", peso: 3 });
+  for (let i = 0; i < int; i++) pacientes.push({ tipo: "Intermediário", peso: 2 });
+  for (let i = 0; i < min; i++) pacientes.push({ tipo: "Mínimo", peso: 1 }); 
+
+  if (pacientes.length === 0) {
+    alert("Informe ao menos um paciente!");
+    return;
+  }
+
+  pacientes.sort((a, b) => b.peso - a.peso); 
+
+  pacientes.forEach(p => {
+    profissionais.sort((a, b) => a.cargaTotal - b.cargaTotal);
+    profissionais[0].pacientes.push(p);
+    profissionais[0].cargaTotal += p.peso;
+  }); 
+
+  profissionais.sort((a, b) => a.id - b.id);
+
+  let dataReg = new Date().toLocaleString('pt-BR');
+  const calculoAtual = {
+    data: dataReg,
+    setor: setorSelecionado,
+    totaisCuidados: { min, int, alta, uti },
+    distribuicao: JSON.parse(JSON.stringify(profissionais))
+  };
+
+  historicoDb.unshift(calculoAtual); 
+
+  renderizarResultados(profissionais, setorSelecionado);
+  atualizarHistoricoUI();
+  desenharGraficoPizza();
+} 
+
+function renderizarResultados(profissionais, setor) {
+  document.getElementById('main-form').style.display = 'none';
+  document.getElementById('results').style.display = 'block'; 
+
+  document.getElementById('resumoSetor').innerHTML = `<strong>Setor:</strong> ${setor}`; 
+
+  const lista = document.getElementById('listaDistribuicao');
+  lista.innerHTML = ''; 
+
+  profissionais.forEach(prof => {
+    let contagem = {};
+    prof.pacientes.forEach(p => {
+      contagem[p.tipo] = (contagem[p.tipo] || 0) + 1;
+    }); 
+
+    let badgesHTML = '';
+    for (let tipo in contagem) {
+      badgesHTML += `<span class="badge">${contagem[tipo]} ${tipo}</span>`;
+    } 
+
+    const icone = obterIconeGenero(prof.genero);
+
+    lista.innerHTML += `
+      <div class="prof-card">
+        <div class="score">${prof.cargaTotal} pts</div>
+        <h4 style="margin-bottom: 4px;">${icone} ${prof.nome}</h4>
+        <p style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">
+          ${prof.classe} • ${prof.genero}
+        </p>
+        ${badgesHTML || '<span class="badge">Nenhum paciente</span>'}
+      </div>`;
+  });
+} 
+
+function atualizarHistoricoUI() {
+  const container = document.getElementById('listaHistorico');
+  if (historicoDb.length === 0) return; 
+
+  container.innerHTML = ''; 
+
+  historicoDb.forEach((item, index) => {
+    let maxCarga = Math.max(...item.distribuicao.map(p => p.cargaTotal)) || 1; 
+
+    let barrasHTML = '';
+    item.distribuicao.forEach(p => {
+      let alturaPct = (p.cargaTotal / maxCarga) * 100;
+      barrasHTML += `
+        <div class="chart-bar-wrapper">
+          <span style="font-size:9px; font-weight:bold; color:var(--primary-color);">${p.cargaTotal}p</span>
+          <div class="chart-bar" style="height: ${alturaPct}%;"></div>
+          <span class="chart-label">${p.nome.split(' ')[0]}</span>
+        </div>`;
+    }); 
+
+    container.innerHTML += `
+      <div class="history-item">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong style="font-size:14px;">${item.setor}</strong><br>
+            <span style="font-size:11px; color:var(--text-light);">${item.data}</span>
+          </div>
+          <button class="badge" style="background:var(--primary-color); color:white; border:none; cursor:pointer;" onclick="compartilharRegistro(${index})">
+            🔗 Compartilhar
+          </button>
+        </div>
+        <div class="chart-container">
+          ${barrasHTML}
+        </div>
+      </div>`;
+  });
+} 
+
+function desenharGraficoPizza() {
+  if (historicoDb.length === 0) return;
+
+  const canvas = document.getElementById('pieCanvas');
+  const ctx = canvas.getContext('2d');
+  const legendBox = document.getElementById('legendContainer');
+  const tipo = document.getElementById('tipoGrafico').value;
+  const registro = historicoDb[0];
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  legendBox.innerHTML = '';
+
+  let slices = [];
+
+  if (tipo === 'pacientes') {
+    const { min, int, alta, uti } = registro.totaisCuidados;
+    slices = [
+      { label: 'Mínimo', value: min, color: '#81c784' },
+      { label: 'Intermediário', value: int, color: '#64b5f6' },
+      { label: 'Alta Dep.', value: alta, color: '#ffd54f' },
+      { label: 'Intensivo', value: uti, color: '#e57373' }
+    ].filter(s => s.value > 0);
+  } else {
+    const coresProf = ['#00897b', '#4db6ac', '#80cbc4', '#26a69a', '#004d40', '#00796b'];
+    slices = registro.distribuicao.map((p, idx) => ({
+      label: `${p.nome} (${p.cargaTotal}p)`,
+      value: p.cargaTotal,
+      color: coresProf[idx % coresProf.length]
+    })).filter(s => s.value > 0);
+  }
+
+  const total = slices.reduce((sum, s) => sum + s.value, 0);
+
+  if (total === 0) {
+    ctx.fillStyle = '#888888';
+    ctx.font = '14px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText('Nenhum dado cadastrado', canvas.width / 2, canvas.height / 2);
+    return;
+  }
+
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const radius = Math.min(centerX, centerY) - 10;
+  let startAngle = -Math.PI / 2;
+
+  slices.forEach(slice => {
+    const sliceAngle = (slice.value / total) * (2 * Math.PI);
+
+    ctx.beginPath();
+    ctx.moveTo(centerX, centerY);
+    ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+    ctx.closePath();
+    ctx.fillStyle = slice.color;
+    ctx.fill();
+
+    startAngle += sliceAngle;
+
+    const pct = Math.round((slice.value / total) * 100);
+    legendBox.innerHTML += `
+      <div class="legend-item">
+        <div class="legend-color" style="background-color: ${slice.color};"></div>
+        <span>${slice.label}: <strong>${pct}%</strong></span>
+      </div>
+    `;
+  });
+
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius * 0.5, 0, 2 * Math.PI);
+  const isDark = document.body.classList.contains('dark-mode');
+  ctx.fillStyle = isDark ? '#1e1e1e' : '#ffffff';
+  ctx.fill();
+}
+
+function gerarTextoMensagem(registro) {
+  let msg = `📊 *DIMENSIONAMENTO DE ENFERMAGEM*\n`;
+  msg += `🏥 *Setor:* ${registro.setor}\n`;
+  msg += `🗓️ *Data/Hora:* ${registro.data}\n\n`;
+  msg += `*Distribuição de Cargas e Equipe:*\n`; 
+
+  registro.distribuicao.forEach(p => {
+    let contagem = {};
+    p.pacientes.forEach(pac => {
+      contagem[pac.tipo] = (contagem[pac.tipo] || 0) + 1;
+    });
+    let detalhesPacientes = Object.keys(contagem).map(t => `${contagem[t]}x ${t}`).join(', ');
+    const icone = obterIconeGenero(p.genero);
+
+    msg += `\n• *${icone} ${p.nome}* (${p.classe})\n  ➡️ Carga: *${p.cargaTotal} pts*\n  [${detalhesPacientes || 'Sem pacientes atribuídos'}]\n`;
+  }); 
+
+  msg += `\n_Gerado via App Dimensionamento Fácil_`;
+  return msg;
+} 
+
+function compartilharRegistro(index) {
+  const registro = historicoDb[index];
+  executarCompartilhamento(registro);
+} 
+
+function compartilharUltimoCalculo() {
+  if (historicoDb.length === 0) return;
+  executarCompartilhamento(historicoDb[0]);
+} 
+
+function executarCompartilhamento(registro) {
+  const textoCompleto = gerarTextoMensagem(registro); 
+
+  if (navigator.share) {
+    navigator.share({
+      title: `Dimensionamento - ${registro.setor}`,
+      text: textoCompleto
+    })
+    .catch((error) => console.log('Erro ao compartilhar', error));
+  } else {
+    navigator.clipboard.writeText(textoCompleto).then(() => {
+      alert("Resumo formatado copiado! Agora é só colar no seu WhatsApp, E-mail ou Bloco de Notas na Nuvem.");
+    }).catch(() => {
+      alert("Não foi possível copiar automaticamente.");
+    });
+  }
+} 
+
+function voltar() {
+  document.getElementById('main-form').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+}
+</script>
+</body>
+</html>
